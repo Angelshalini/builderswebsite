@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagercoil Builders</title>
+    <link rel="icon" type="image/jpg" href="image/favicon1.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar{
+          background-color: navy;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo img{
+            width: 80px;
+        }
+
+        .navlinks{
+           display: flex;
+           gap: 25px;
+           list-style: none;
+        }
+
+        .navlinks a{
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .navlinks a:hover{
+            color: white;
+        }
+
+        .contact{
+            background-color: #ffd700;
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: black !important;
+            font-weight: bold;
+        }
+
+        /* BANNER */
+        .banner{
+           
+            height: 100vh;
+            background:url("image/banner.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffd700;
+        }
+
+        .bannercontent h1{
+            font-size: 40px;
+            letter-spacing: 2px;
+            color: white;
+        }
+        .highlight{
+    color: #ffd700;  
+}
+ 
+        .bannercontent p{
+            font-size: 22px;
+            margin: 20px 0;
+            color: #ffffff;
+        }
+
+        .bannercontent button{
+            background-color: #ffd700;
+            color: navy;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bannercontent button:hover{
+            background-color: navy;
+            color: #ffd700;
+            transform: scale(1.05);
+        }
+        /* about content */
+        .about-section{
+    position: relative;
+    background: url("image/banner1.png") center/cover no-repeat;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+}
+.overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+
+}
+
+.about-content{
+    position: relative;
+    z-index: 2;
+}
+
+.about-content h2{
+    font-size: 40px;
+    margin-bottom: 60px;
+    color: black;
+}
+
+.gold{
+    color: #ffd700;
+}
+/* feature card */
+
+.features{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature-card{
+    width: 200px;
+    height: 200px;
+    background-color: rgba(0, 0, 128, 0.765);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+     /* color: white; */
+    text-align: center;
+}
+
+.feature-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+.feature-card p{
+    /* color: white; */
+    font-size: 16px;
+}
+
+.feature-card:hover{
+    transform: translateY(-10px);
+    background-color: #ffd700;
+}
+
+.feature-card:hover p{
+    color: rgba(0, 0, 128, 0.89);
+}
+.feature-card:active {
+  transform: scale(2.2);
+}
+/* service */
+.why-section{
+    background:#f5f5f5;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.why-section h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.why-section h2 span{
+    color:#f4b400; 
+}
+
+.why-section p{
+    max-width:970px;
+    margin:0 auto;
+    font-size:18px;
+    line-height:1.7;
+    color:#555;
+}
+/* Features Section */
+        .features-section {
+            background-color: #fdf9c4; /* Pale Yellow Background */
+            padding: 80px 5%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container1 {
+            max-width: 1300px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #fff;
+            flex-shrink: 0;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .feature-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feature-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .feature-content p {
+            font-size: 0.85rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* House Image Styling */
+        .house-image-container img {
+            width: 100%;
+            max-width: 450px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+        }
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container1 {
+                grid-template-columns: 1fr;
+            }
+            .house-image-container {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none; /* Hide nav on mobile for simplicity */
+            }
+        }
+        .container2 {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+/* Header Styling */
+.services-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.services-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #ffcc00; /* Yellow text from screenshot */
+}
+
+.services-header p {
+    max-width: 850px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* Grid Layout: 2 columns for Desktop/Tablet */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Service Card Styling */
+.service-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10; /* Keeps images consistent height */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* Labels (Consulting, Estimate, etc.) */
+.card-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: #0a0e27; /* Dark Navy from header */
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Footer Button */
+.button-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.view-more-btn {
+    background-color: #ffcc00;
+    border: none;
+    padding: 12px 35px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.view-more-btn:hover {
+    background-color: #e6b800;
+}
+
+/* RESPONSIVE QUERIES */
+
+/* For Mobile Phones (Stack cards in 1 column) */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-header h2 {
+        font-size: 2rem;
+    }
+
+    .container2 {
+        width: 92%;
+        padding: 40px 0;
+    }
+}
+/* Reviews Layout */
+.reviews-section {
+    background-color: #fdf9c4; /* Light yellow background */
+    padding: 80px 0;
+    text-align: center;
+}
+
+.review-title { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 50px; }
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.review-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: visible; /* Allows profile image to pop out */
+}
+
+.review-bg-img {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+.review-content {
+    background: white;
+    width: 90%;
+    margin: -100px auto 0; /* Overlaps the image */
+    padding: 40px 20px 20px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.profile-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 4px solid white;
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    object-fit: cover;
+}
+
+.review-content h4 { margin-bottom: 10px; font-weight: 600; }
+
+.review-content p { font-size: 13px; color: #777; line-height: 1.6; margin-bottom: 10px; }
+
+
+.footer-section {
+    background-color: #0a0e27; 
+    color: #ffffff;
+    padding: 60px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between; 
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-col {
+    flex: 1; 
+    min-width: 250px; 
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3 {
+    color: #f4b400; 
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.brand-info p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.social-circle {
+    display: flex;            
+    justify-content: center;   
+    align-items: center;       
+    
+    width: 45px;             
+    height: 45px;
+    
+    background-color: #f4b400; 
+    border-radius: 50%;       
+    
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    overflow: hidden;        
+}
+
+.social-circle img {
+    width: 60%;               
+    height: auto;
+    object-fit: contain;
+}
+.social-circle:hover {
+    transform: scale(1.1);
+    background-color: #ffffff; 
+}
+
+.footer-col h4 {
+    color: #f4b400;
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.footer-links, .contact-info {
+    list-style: none;
+}
+
+.footer-links li, .contact-info li {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #f4b400;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info .icon {
+    color: #f4b400; 
+    font-size: 1.1rem;
+}
+
+/* RESPONSIVE ALIGNMENT */
+@media (max-width: 768px) {
+    .footer-flex {
+        flex-direction: column; /* Stack vertically on mobile */
+        text-align: left;
+    }
+    
+    .footer-col {
+        width: 100%;
+    }
+}
+/* ==========================================================
+   GLOBAL RESPONSIVE MEDIA QUERIES
+   ========================================================== */
+
+/* 1. TABLETS & SMALL LAPTOPS (Max 1024px) */
+@media screen and (max-width: 1024px) {
+    .container, .container1, .container2 {
+        width: 95%;
+        padding: 40px 10px;
+    }
+
+    .bannercontent h1 {
+        font-size: 32px;
+    }
+
+    .features-grid {
+        gap: 20px;
+    }
+}
+
+/* 2. MOBILE PHONES (Max 768px) */
+@media screen and (max-width: 768px) {
+    
+    .navbar {
+        justify-content: space-between;
+        padding: 10px 20px;
+    }
+
+    .navlinks {
+        display: none; 
+    }
+
+    /* Banner */
+    .banner {
+        height: 70vh;
+    }
+
+    .bannercontent h1 {
+        font-size: 28px;
+    }
+
+    .bannercontent p {
+        font-size: 16px;
+    }
+
+    .features {
+        gap: 20px;
+    }
+
+    .feature-card {
+        width: 150px;
+        height: 150px;
+    }
+
+    .feature-card img {
+        width: 60px;
+        height: 60px;
+    }
+
+    
+    .container1 {
+        grid-template-columns: 1fr; 
+        text-align: center;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .feature-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .house-image-container img {
+        max-width: 300px;
+        margin-top: 30px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+        grid-template-columns: 1fr; 
+        gap: 60px;
+    }
+
+    .review-bg-img {
+        height: 300px;
+    }
+
+    /* Footer */
+    .footer-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-logo, .social-links, .contact-info li {
+        justify-content: center;
+    }
+}
+
+/* 3. SMALL MOBILE (Max 480px) */
+@media screen and (max-width: 480px) {
+    .bannercontent h1 {
+        font-size: 22px;
+    }
+
+    .about-content h2, .why-section h2, .services-header h2 {
+        font-size: 26px;
+    }
+
+    .feature-card {
+        width: 130px;
+        height: 130px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .why-section p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+}
+    
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="image/favicon1.jpg">
+    </div>
+
+    <ul class="navlinks">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Plan & Pricing</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#" class="contact">Enquiry</a></li>
+    </ul>
+</nav>
+
+<section class="banner">
+    <div class="bannercontent">
+        <h1>Your <span class="highlight">dream</span> space, built to<br> perfection.</h1>
+        <p>Ready to bring your project to Life? let's create <br>something extraordinary together.</p>
+        <button>Book Now</button>
+    </div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="about-section">
+
+    <div class="overlay"></div>
+
+    <div class="about-content">
+        <h2><span class="gold">Nagercoil</span> Builders</h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <img src="image/calender date.png" alt="Calendered Date">
+                <p>Calendered Date</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="image/Quality1.png" alt="Quality Guaranteed" width="100" height="100">
+                <p>Quality Guaranteed</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="image/low cost.png" alt="Low Cost">
+                <p>Low Cost</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="image/top rate.png" alt="">
+                <p>Top Rated</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="image/budget.png" alt="">
+                <p>Budget Friendly</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<section class="why-section">
+    <div class="container">
+        <h2>Why <span>Choose</span> Us</h2>
+
+        <p class="why-text">
+            At Nagercoil Builders, we deliver top-quality construction with precision,
+            reliability, and excellence. Our expert team ensures on-time project
+            completion using premium materials and innovative techniques.
+            With a commitment to safety and customer satisfaction, we bring your
+            vision to life with professionalism and integrity. Choose us for a
+            hassle-free building experience!
+        </p>
+    </div>
+</section>
+<section>
+<section class="features-section">
+        <div class="container1">
+            
+            <div class="features-grid">
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/Experienced Team.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>Experienced Team</h3>
+                        <p>Our experienced team combines expertise, innovation, and dedication to deliver exceptional construction results.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/Quality Construction.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>Quality Construction</h3>
+                        <p>Delivering excellence through superior craftsmanship, durable materials, and meticulous attention to detail.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/Customizable Designs.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>Customizable Designs</h3>
+                        <p>Experience the freedom of customizable designs tailored to match your unique vision and lifestyle.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/Transparent Process.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>Transparent Process</h3>
+                        <p>Our transparent process ensures clear communication, no hidden costs, and full visibility at every stage.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/Timely Completion.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>Timely Completion</h3>
+                        <p>We are committed to delivering every project on time, ensuring efficient execution without compromising quality.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon"><img src="image/In-house team of experts.png" alt="Icon"></div>
+                    <div class="feature-content">
+                        <h3>In-house team of experts</h3>
+                        <p>Our in-house team of experts ensures every project is executed with precision, expertise, and dedication.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="house-image-container">
+                <img src="image/banner2.png" alt="3D House Model">
+            </div>
+
+        </div>
+    </section>
+    <section class="services-section">
+        <div class="container2">
+            
+            <div class="services-header">
+                <h2><span class="highlight">Services</span> We Provide</h2>
+                <p>We offer a comprehensive range of construction services, including residential and commercial building, renovation, interior design, and project management. Our skilled team ensures high-quality craftsmanship, timely delivery, and cost-effective solutions. From concept to completion, we turn your ideas into reality with excellence and reliability.</p>
+            </div>
+
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <img src="image/banner3.png" alt="Consulting">
+                    <div class="card-label">Consulting</div>
+                </div>
+
+                <div class="service-card">
+                    <img src="image/banner4.png" alt="Estimate">
+                    <div class="card-label">Estimate</div>
+                </div>
+
+                <div class="service-card">
+                    <img src="image/banner5.jpeg" alt="Plan & Design">
+                    <div class="card-label">Plan & Design</div>
+                </div>
+
+                <div class="service-card">
+                    <img src="image/banner6.png" alt="Construction">
+                    <div class="card-label">Construction</div>
+                </div>
+
+                <div class="service-card">
+                    <img src="image/banner7.png" alt="Flooring Work">
+                    <div class="card-label">Flooring Work</div>
+                </div>
+
+                <div class="service-card">
+                    <img src="image/banner8.png" alt="Painting Work">
+                    <div class="card-label">Painting Work</div>
+                </div>
+
+            </div>
+
+            <div class="button-container">
+                <button class="view-more-btn">View More</button>
+            </div>
+
+        </div>
+    </section> 
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="review-title">Our <span class="yellow-text">Client</span> Reviews</h2>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-bg-img" style="background-image: url(image/banner9.png);"></div>
+                    <div class="review-content">
+                        <img src="image/aron.jpeg" alt="User" class="profile-img">
+                        <h4>Aaron</h4>
+                        <p>Lorem ipsum dolor sit amet consectetur. Netus aliquam aliquet urna eu quis vel non aenean urna.</p>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-bg-img" style="background-image: url('image/banner10.png');"></div>
+                    <div class="review-content">
+                        <img src="image/adlina.jpeg" alt="User" class="profile-img">
+                        <h4>Adelina</h4>
+                        <p>Lorem ipsum dolor sit amet consectetur. Netus aliquam aliquet urna eu quis vel non aenean urna.</p>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-bg-img" style="background-image: url('image/banner11.png');"></div>
+                    <div class="review-content">
+                        <img src="image/client.jpeg" alt="User" class="profile-img">
+                        <h4>Client</h4>
+                        <p>Lorem ipsum dolor sit amet consectetur. Netus aliquam aliquet urna eu quis vel non aenean urna.</p>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer-section">
+    <div class="container footer-flex">
+        
+        <div class="footer-col brand-info">
+            <div class="footer-logo">
+                <img src="image/logo.jpg" alt="Nagercoil Builders Logo" width="150" height="100"> <h3>NAGERCOIL BUILDERS</h3>
+            </div>
+            <p>Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon instagram">
+                    <img src="image/instagram.png" alt="Instagram" width="25" height="40">
+                </a>
+                <a href="#" class="social-icon youtube">
+                    <img src="image/youtube.png" alt="YouTube" width="25" height="40">
+                </a>
+                <a href="#" class="social-icon facebook">
+                    <img src="image/communication.png" alt="Facebook" width="25" height="40">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul class="footer-links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Plans and Pricing</a></li>
+                <li><a href="#">Projects</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul class="contact-info">
+                <li><span class="icon">📞</span> +91 9597751076, 9443102048</li>
+                <li><span class="icon">✉️</span> nagercoilbuilders2@gmail.com</li>
+                <li><span class="icon">🌐</span> www.nagercoilbuilders.com</li>
+                <li><span class="icon">📍</span> 4/26A Adaikalapattinam, Pavoorchatram.</li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+</body>
+</html>
